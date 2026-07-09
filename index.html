@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="refresh" content="10000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Management System</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+
+padding:10px;
+
+font-family:Segoe UI,Arial;
+
+background:#111827;
+
+color:white;
+
+}
+
+
+/* ALL BOXES */
+
+.card{
+
+background:#1f2937;
+
+padding:20px;
+
+border-radius:12px;
+
+width:100%;
+
+max-width:900px;
+
+margin:20px auto;
+
+text-align:center;
+
+}
+
+
+
+/* INPUT */
+
+input,
+select{
+
+width:100%;
+
+max-width:500px;
+
+padding:12px;
+
+margin:8px 0;
+
+border:none;
+
+border-radius:8px;
+
+background:#374151;
+
+color:white;
+
+}
+
+
+
+/* BUTTON */
+
+button{
+
+padding:10px 15px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-size:15px;
+
+margin:5px;
+
+}
+
+
+button.primary{
+
+background:#4f46e5;
+
+color:white;
+
+}
+
+
+button.danger{
+
+background:#dc2626;
+
+color:white;
+
+}
+
+
+
+/* NAVIGATION BUTTONS */
+
+.navbar{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+
+.navbar button{
+
+flex:1 1 150px;
+
+}
+
+
+
+/* TABLE */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+
+
+th,
+td{
+
+padding:10px;
+
+border-bottom:1px solid #374151;
+
+text-align:center;
+
+}
+
+
+
+/* TABLE SCROLL MOBILE */
+
+.table-container{
+
+overflow-x:auto;
+
+}
+
+/* ATTENDANCE SUMMARY CARDS */
+
+.attendance-summary{
+
+display:flex;
+
+flex-direction:row;
+
+justify-content:center;
+
+align-items:center;
+
+gap:20px;
+
+flex-wrap:nowrap;
+
+}
+
+
+.attendance-summary .card{
+
+width:180px;
+
+max-width:180px;
+
+margin:0;
+
+padding:15px;
+
+}
+
+/* HIDDEN */
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+/* MOBILE VERSION */
+
+@media(max-width:768px){
+
+
+.card{
+
+padding:15px;
+
+margin:10px auto;
+
+}
+
+.attendance-summary{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:20px;
+
+}
+
+/* STUDENT ATTENDANCE SUMMARY */
+
+.attendance-summary{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+
+.attendance-summary .card{
+
+    width:180px;
+    margin:0;
+    padding:15px;
+
+}
+
+h2{
+
+font-size:20px;
+
+}
+
+
+h3{
+
+font-size:18px;
+
+}
+
+
+
+.navbar button{
+
+width:100%;
+
+}
+
+
+
+
+
+
+
+table{
+
+font-size:14px;
+
+}
+
+
+}
+
+
+/* SMALL PHONE */
+
+@media(max-width:400px){
+
+
+body{
+
+padding:5px;
+
+}
+
+
+.card{
+
+padding:10px;
+
+}
+
+
+
+button{
+
+font-size:13px;
+
+}
+
+
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginPage">
+<h2>STUDENT'S RECORD MANAGEMENT SYSTEM</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<center><button class="primary" onclick="login()">Login</button></center>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+<div class="card navbar">
+<button class="primary" onclick="showPage('studentsPage')">Students</button>
+<button class="primary" onclick="showPage('subjectsPage')">Subjects</button>
+<button class="primary" onclick="showPage('tasksPage')">Tasks</button>
+<button class="primary" onclick="showPage('attendancePage')">Attendance</button>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+
+<!-- STUDENTS -->
+<div class="card" id="studentsPage">
+<h3>Add Student</h3>
+<input id="sName" placeholder="Student Name">
+<select id="sSection"><option value="">Select Section</option><option>ICT-PROGRAMMING</option><option>G12-HUMSS</option><option>G12-ABM</option></select>
+<input id="sUsername" placeholder="Username">
+<input id="sPassword" placeholder="Password">
+<button class="primary" onclick="addStudent()">Save Student</button>
+
+<h3>Student List</h3>
+<div class="table-container">
+
+<table><thead><tr><th>Name</th><th>Section</th><th>Username</th><th>Actions</th></tr></thead>
+<tbody id="studentTable"></tbody></table>
+</div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="card hidden" id="subjectsPage">
+<h3>Add Subject to Student</h3>
+<select id="subStudent"><option value="">Select Student</option></select>
+<input id="subName" placeholder="Subject Name">
+<button class="primary" onclick="addSubject()">Save Subject</button>
+
+<h3>Subjects List</h3>
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Student</th>
+<th>Subject</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+</div>
+
+<!-- TASKS -->
+<div class="card hidden" id="tasksPage">
+<h3>Add Task</h3>
+<select id="taskStudent"><option value="">Select Student</option></select>
+<select id="taskSubject"><option value="">Select Subject</option></select>
+<input id="taskName" placeholder="Task Name">
+<select id="taskStatus"><option>Not yet done</option><option>Done</option></select>
+<button class="primary" onclick="addTask()">Save Task</button>
+
+<h3>Tasks List</h3>
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Student</th>
+<th>Subject</th>
+<th>Task</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+
+<tbody id="taskTable"></tbody>
+
+
+</table>
+
+</div>
+</div>
+
+
+<!-- ATTENDANCE -->
+<div class="card hidden" id="attendancePage">
+    <h3>Mark Attendance</h3>
+
+    <input
+        type="text"
+        id="attendanceSearch"
+        placeholder="🔍 Search Student Name or Section..."
+        onkeyup="searchAttendance()">
+
+    <input type="date" id="aDate">
+
+  <div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Section</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="attTable"></tbody>
+
+</table>
+
+</div>
+
+    <button class="primary" onclick="saveAttendance()">Save Attendance</button>
+</div>
+
+
+    
+</div>
+<!-- STUDENT DASHBOARD -->
+<div class="card hidden" id="studentPage">
+
+    <h2>Welcome, <span id="studentName"></span></h2>
+    <p>Section: <span id="studentSection"></span></p>
+
+    <div style="margin-bottom:20px;">
+        <button class="primary" onclick="showStudentTab('taskTab')">
+            📚 My Tasks
+        </button>
+
+        <button class="primary" onclick="showStudentTab('attendanceTab')">
+            📅 My Attendance
+        </button>
+    </div>
+
+    <!-- TASK TAB -->
+   <div id="taskTab" class="hidden">
+
+        <h3>My Tasks</h3>
+
+       <div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Subject</th>
+<th>Task</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="studentTaskTable"></tbody>
+
+</table>
+
+</div>
+
+    </div>
+
+    <!-- ATTENDANCE TAB -->
+    <div id="attendanceTab" class="hidden">
+
+        <h3>Attendance Summary</h3>
+
+      <div class="attendance-summary">
+
+            <div class="card">
+                <h2 id="totalPresent">0</h2>
+                <p>Present</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalLate">0</h2>
+                <p>Late</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalAbsent">0</h2>
+                <p>Absent</p>
+            </div>
+
+        </div>
+
+       <div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="studentAttTable"></tbody>
+
+</table>
+
+</div>
+
+    </div>
+
+    <button class="danger" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwkMRT8nrAaYL_mJEfRSqTXSxmteXpMcpSSL8ZiGqF103At1wW4rwCwK284A8WCQtIN1Q/exec"; // Replace with your deployed Apps Script
+let students=[], subjects=[], tasks=[];
+
+window.onload = function(){
+
+    const savedUser = localStorage.getItem("loggedUser");
+
+    if(!savedUser) return;
+
+    const user = JSON.parse(savedUser);
+
+    loginPage.classList.add("hidden");
+
+    if(user.role === "admin"){
+
+        dashboard.classList.remove("hidden");
+
+        loadStudents();
+        loadSubjects();
+        loadTasks();
+
+    }else{
+
+        studentPage.classList.remove("hidden");
+
+        studentName.textContent = user.name;
+        studentSection.textContent = user.section;
+
+        showStudentTab("taskTab");
+
+        loadStudentTasks(user.username);
+        loadStudentAttendance(user.name);
+
+    }
+
+};
+
+
+
+function showStudentTab(tab){
+
+    document.getElementById("taskTab").classList.add("hidden");
+    document.getElementById("attendanceTab").classList.add("hidden");
+
+    document.getElementById(tab).classList.remove("hidden");
+
+}
+// LOGIN
+async function login(){
+
+    const u = username.value.trim();
+    const p = password.value.trim();
+
+    if(!u || !p){
+        alert("Enter username & password");
+        return;
+    }
+
+    const res = await fetch(API+"?action=login&username="+u+"&password="+p);
+    const user = await res.json();
+    localStorage.setItem("loggedUser", JSON.stringify(user));
+console.log(JSON.stringify(user, null, 2));
+
+    if(user.status==="success"){
+
+        loginPage.classList.add("hidden");
+
+        if(user.role==="admin"){
+
+            dashboard.classList.remove("hidden");
+
+            loadStudents();
+            loadSubjects();
+            loadTasks();
+
+        }else{
+
+            dashboard.classList.add("hidden"); // hide admin dashboard
+
+            studentPage.classList.remove("hidden");
+
+            studentName.textContent = user.name;
+            studentSection.textContent = user.section;
+
+           
+
+            await loadStudentTasks(user.username);
+            await loadStudentAttendance(user.name);
+
+        }
+
+    }else{
+
+        alert(user.message);
+
+    }
+
+}
+
+
+// NAVIGATION
+function showPage(p){['studentsPage','subjectsPage','tasksPage','attendancePage'].forEach(x=>document.getElementById(x).classList.add("hidden")); document.getElementById(p).classList.remove("hidden"); if(p==='attendancePage') loadAttendance();}
+function logout(){
+
+    localStorage.removeItem("loggedUser");
+
+    location.reload();
+
+}
+
+function searchAttendance(){
+
+    const filter = attendanceSearch.value.toUpperCase();
+
+    attTable.innerHTML = "";
+
+    students.forEach((s,i)=>{
+
+        if(
+            s.name.toUpperCase().includes(filter) ||
+            s.section.toUpperCase().includes(filter)
+        ){
+
+            attTable.innerHTML += `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.section}</td>
+                <td>
+                    <select id="st${i}">
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Late</option>
+                    </select>
+                </td>
+            </tr>`;
+
+        }
+
+    });
+
+  }
+    // Clear search whenever Attendance page opens
+    document.getElementById("attendanceSearch").value = "";
+
+    async function loadStudents() {
+
+    const res = await fetch(API + "?action=students");
+    students = await res.json();
+
+    studentTable.innerHTML = "";
+
+    subStudent.innerHTML =
+        "<option value=''>Select Student</option>";
+
+    taskStudent.innerHTML =
+        "<option value=''>Select Student</option>";
+
+    students.forEach(s => {
+
+        studentTable.innerHTML += `
+        <tr>
+            <td>${s.name}</td>
+            <td>${s.section}</td>
+            <td>${s.username}</td>
+            <td>
+                <button onclick="deleteStudent('${s.id}')">
+                    Delete
+                </button>
+            </td>
+        </tr>`;
+
+        subStudent.innerHTML +=
+            `<option value="${s.username}">${s.name}</option>`;
+
+        taskStudent.innerHTML +=
+            `<option value="${s.username}">${s.name}</option>`;
+
+    });
+
+}
+async function addStudent(){
+const name=sName.value.trim(), section=sSection.value, username=sUsername.value.trim(), password=sPassword.value.trim();
+if(!name||!section||!username||!password){alert("Complete all fields");return;}
+await fetch(API,{method:"POST",body:JSON.stringify({action:"addStudent",name,section,username,password})});
+sName.value=""; sSection.value=""; sUsername.value=""; sPassword.value=""; loadStudents();
+}
+async function deleteStudent(id){await fetch(API,{method:"POST",body:JSON.stringify({action:"deleteStudent",id})}); loadStudents(); loadSubjects(); loadTasks();}
+
+// SUBJECTS
+async function loadSubjects(){const res=await fetch(API+"?action=subjects"); subjects=await res.json(); subjectTable.innerHTML=""; taskSubject.innerHTML="<option value=''>Select Subject</option>"; subjects.forEach(s=>{subjectTable.innerHTML+=`<tr><td>${s.student}</td><td>${s.subject}</td></tr>`; taskSubject.innerHTML+=`<option value="${s.subject}">${s.subject}</option>`;});}
+async function addSubject(){const student=subStudent.value, subject=subName.value.trim(); if(!student||!subject){alert("Select student & enter subject");return;} await fetch(API,{method:"POST",body:JSON.stringify({action:"addSubject",student,subject})}); subName.value=""; loadSubjects(); loadTasks();}
+
+// TASKS
+async function loadTasks(){const res=await fetch(API+"?action=tasks"); tasks=await res.json(); taskTable.innerHTML=""; studentTaskTable.innerHTML=""; tasks.forEach((t,i)=>{taskTable.innerHTML+=`<tr><td>${t.student}</td><td>${t.subject}</td><td>${t.task}</td><td>${t.status}</td><td><button onclick="updateTask(${i})">Toggle</button></td></tr>`;});}
+async function addTask(){const student=taskStudent.value, subject=taskSubject.value, name=taskName.value.trim(), status=taskStatus.value;if(!student||!subject||!name){alert("Complete all fields");return;} const res=await fetch(API,{method:"POST",body:JSON.stringify({action:"addTask",student,subject,task:name,status})}); const data=await res.json(); if(data.status==="success"){taskName.value=""; loadTasks(); alert("Task added successfully");}else alert("Error adding task");}
+async function updateTask(id){const task=tasks[id]; const newStatus=task.status==="Done"?"Not yet done":"Done"; await fetch(API,{method:"POST",body:JSON.stringify({action:"updateTask",id,status:newStatus})}); loadTasks();}
+
+// ATTENDANCE
+async function loadAttendance(){attTable.innerHTML=""; students.forEach((s,i)=>attTable.innerHTML+=`<tr><td>${s.name}</td><td>${s.section}</td><td><select id="st${i}"><option>Present</option><option>Absent</option><option>Late</option></select></td></tr>`);}
+async function saveAttendance(){
+
+    if(!aDate.value){
+        alert("Select date");
+        return;
+    }
+
+    const records = [];
+
+    document.querySelectorAll("#attTable tr").forEach(row=>{
+
+        records.push({
+            date:aDate.value,
+            name:row.cells[0].textContent,
+            section:row.cells[1].textContent,
+            status:row.querySelector("select").value
+        });
+
+    });
+
+    await fetch(API,{
+        method:"POST",
+        body:JSON.stringify({
+            action:"saveAttendance",
+            records:records
+        })
+    });
+
+    alert("Attendance Saved!");
+
+}
+
+// STUDENT DASHBOARD
+async function loadStudentTasks(username){
+
+    const res = await fetch(API + "?action=tasks");
+    const tasks = await res.json();
+
+    studentTaskTable.innerHTML = "";
+
+    tasks
+        .filter(t => t.student === username)
+        .forEach(t => {
+
+            studentTaskTable.innerHTML += `
+            <tr>
+                <td>${t.subject}</td>
+                <td>${t.task}</td>
+                <td>${t.status}</td>
+            </tr>`;
+
+        });
+
+    if(studentTaskTable.innerHTML === ""){
+        studentTaskTable.innerHTML =
+        "<tr><td colspan='3'>No tasks assigned.</td></tr>";
+    }
+
+}
+
+async function loadStudentAttendance(name){
+
+    const res = await fetch(API + "?action=attendance");
+    const attendance = await res.json();
+
+    studentAttTable.innerHTML = "";
+
+    let present = 0;
+    let late = 0;
+    let absent = 0;
+
+    attendance
+    .filter(a => a[1] == name)
+    .forEach(a=>{
+
+        if(a[3]=="Present") present++;
+        if(a[3]=="Late") late++;
+        if(a[3]=="Absent") absent++;
+
+        const d = new Date(a[0]).toLocaleDateString("en-PH");
+
+        studentAttTable.innerHTML += `
+        <tr>
+            <td>${d}</td>
+            <td>${a[3]}</td>
+        </tr>`;
+    });
+
+    totalPresent.innerText = present;
+    totalLate.innerText = late;
+    totalAbsent.innerText = absent;
+
+    if(studentAttTable.innerHTML==""){
+        studentAttTable.innerHTML =
+        "<tr><td colspan='2'>No attendance records.</td></tr>";
+    }
+
+}
+
+</script>
+</body>
+</html>
